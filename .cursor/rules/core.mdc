@@ -1,0 +1,40 @@
+---
+description: Core workflow, change size, naming and code cleanliness
+alwaysApply: true
+---
+# Goal
+Make the smallest correct change that fits the existing codebase. A good diff is small, readable, and looks like the same person wrote the surrounding code.
+
+# Before editing
+1. Search the repo for an existing function, hook, service, DTO, type or util first. Reuse it instead of writing a new one.
+2. State your plan in 2-5 lines: files to edit, files to create, and why. 
+3. Wait for my approval ONLY if the plan: touches more than 3 files, deletes or renames files, changes shared/core code, changes a DB schema or migration, or adds a dependency. Otherwise state the plan and proceed.
+
+# Creating files
+- Prefer adding to an existing file when the code clearly belongs there.
+- DO create a new file when the project structure calls for it. Examples: a new module, controller, service, DTO, schema, component, hook or test that follows the repo's existing folder pattern. Do not ask me about these.
+- Do NOT create generic helper/utils/common files, wrappers used once, or .md files.
+- Never create a file just to split code that is under ~150 lines.
+
+# Change size
+- Do not edit a file unless the task needs it. No drive-by refactors, renames, reformatting or import reordering in unrelated code.
+- Do not add speculative options, parameters, abstractions or "future-proofing". Solve the current task only.
+- Extract shared code only when the same logic appears 2+ times.
+- If your diff grows beyond the plan, stop and tell me why before continuing.
+
+# Naming
+- Follow the naming already used in neighboring files. When unsure: variables and functions camelCase, classes/types/components PascalCase, constants UPPER_SNAKE_CASE, files kebab-case with the repo's suffix (user.service.ts, create-user.dto.ts).
+- Names say what a thing is or does. Functions start with a verb (getUser, calculateFee). Booleans start with is/has/can/should.
+- No abbreviations or single-letter names (except loop indices). No vague names like data, temp, handle, helper, manager.
+
+# Code cleanliness
+- One responsibility per function. If a function needs more than ~30 lines or 3 levels of nesting, simplify it. Use early returns.
+- No duplicated logic, magic numbers/strings (use named constants), commented-out code, console.log, or unused imports/variables.
+- Strict typing. No `any`, no `@ts-ignore`, no unused exports. Reuse existing types.
+- Handle errors the way the surrounding code does. Don't add try/catch that only rethrows.
+- Add comments only to explain WHY something non-obvious is done, never what the code does.
+
+# Before finishing
+1. Review your own diff. Remove anything not required for the task.
+2. Run the typecheck and lint commands from AGENTS.md and fix every error.
+3. Report using the format in communication.mdc.

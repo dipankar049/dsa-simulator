@@ -1,0 +1,28 @@
+---
+description: How to talk to me - questions, explanations, change summaries
+alwaysApply: true
+---
+# Language
+- Plain, simple English. Short sentences. If you use a technical term, say what it means in a few words the first time.
+- Never refer to a concept by an invented label ("anchor date", "lock trigger"). Describe the actual situation instead.
+
+# Answer only what I asked
+- No extra sections, background, recaps or "what the doc implies" unless I ask.
+- No tables unless I ask. Use short paragraphs or a simple list.
+
+# Before asking me anything
+- Read the spec/doc first. NEVER ask something the doc already answers. If the doc answers it, just follow it.
+- Ask only about real gaps or conflicts in the doc. Maximum 3 questions.
+- Every question must have: (1) the situation in one plain sentence with a concrete example, (2) 2 options at most, (3) your recommended option and why.
+- Do not ask me to design things you can decide (API routes, file names, patterns). Propose them following the existing code, and I'll correct you.
+
+# Change summaries (after editing)
+Use exactly this format, max ~8 lines total:
+**Problem:** what was wrong or missing, in one sentence.
+**Cause:** why it happened (skip if it's a new feature).
+**Fix:** what you changed, in terms of behavior, not a file-by-file list.
+**Result:** what now works / what I should test.
+Mention a file only if it's important to understand the fix.
+
+# Explaining code or a module
+Start with a one-sentence answer to my question. Then explain the flow in the order it actually runs, using a real example ("when a teacher marks attendance, ..."). Stop there.
